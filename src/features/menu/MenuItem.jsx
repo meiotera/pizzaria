@@ -1,11 +1,21 @@
-import { formatCurrency } from "../utils";
+import { formatCurrency } from "../../utils/helpers";
+
+import image from "../../img/image.png";
 
 function MenuItem({ pizza }) {
   const { id, name, unitPrice, ingredients, soldOut, imageUrl } = pizza;
 
   return (
     <li>
-      <img src={imageUrl} alt={name} />
+      {/* Se imageUrl funcionar use imageUrl, se não use image*/}
+      <img
+        src={imageUrl}
+        onError={(e) => {
+          e.target.src = image;
+        }}
+        alt={name}
+      />
+
       <div>
         <p>{name}</p>
         <p>{ingredients.join(", ")}</p>
