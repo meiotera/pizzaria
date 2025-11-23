@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Username = () => {
-  return <div className="hidden text-sm font-semibold">Renan</div>;
+  return <div className="hidden text-sm font-semibold md:block">Renan</div>;
 };
 
 export default Username;
