@@ -1,4 +1,5 @@
 import { formatCurrency } from '../../utils/helpers';
+import Button from '../../ui/Button';
 
 import image from '../../img/image.png';
 
@@ -6,10 +7,10 @@ function MenuItem({ pizza }) {
   const { id, name, unitPrice, ingredients, soldOut, imageUrl } = pizza;
 
   return (
-    <li className="m-4 w-72 rounded-md p-2 outline outline-yellow-500">
+    <li className="flex gap-4 py-2">
       {/* Se imageUrl funcionar use imageUrl, se não use image*/}
       <img
-        className="mb-4"
+        className={`h-24 ${soldOut ? ' opacity-50 grayscale' : ''} `}
         src={imageUrl}
         onError={(e) => {
           e.target.src = image;
@@ -17,11 +18,21 @@ function MenuItem({ pizza }) {
         alt={name}
       />
 
-      <div className="">
-        <p className="col-span-2 text-xl font-semibold">{name}</p>
-        <p>{ingredients.join(', ')}</p>
-        <div className="">
-          {!soldOut ? <p>{formatCurrency(unitPrice)}</p> : <p>Sold out</p>}
+      <div className="flex flex-grow flex-col pt-0.5">
+        <p className="font-medium">{name}</p>
+        <p className="text-sm capitalize italic text-stone-500">
+          {ingredients.join(', ')}
+        </p>
+        <div className="mt-auto flex items-center justify-between">
+          {!soldOut ? (
+            <p className="text-sm">{formatCurrency(unitPrice)}</p>
+          ) : (
+            <p className="text-sm font-medium uppercase text-stone-500">
+              Sold out
+            </p>
+          )}
+
+          <Button type="small">Adicionar</Button>
         </div>
       </div>
     </li>
