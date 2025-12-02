@@ -9,8 +9,8 @@ import {
 } from '../../utils/helpers';
 
 import OrderItem from './OrderItem';
+import UpdateOrder from './UpdateOrder';
 import { useEffect } from 'react';
-import UpdateOrder from './updateOrder';
 
 function Order() {
   const order = useLoaderData();
